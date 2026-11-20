@@ -114,8 +114,11 @@ maintainer closes and reopens it. Every job that holds a write scope checks out 
 
 - `publish github-packages` runs when the repository is owned by `NobleCloak` and `PRIVATE_PUBLISH_ENABLED` is
   `true`. It runs `scripts/release.ts --registry https://npm.pkg.github.com` with the run's `github.token`.
-- `publish npm` runs when `PUBLIC_RELEASE_ENABLED` is `true`, through npm trusted publishing and the
-  `npm-publish` environment, with no token. It stays off until the package is released publicly.
+- `publish npm` runs when `PUBLIC_RELEASE_ENABLED` is `true` and `publish plan` says npm lacks a public
+  package at its current version, through npm trusted publishing and the `npm-publish` environment, with no
+  token. `publish plan` (`scripts/publish-plan.ts`) installs nothing and only asks npm which versions it has, so
+  the environment's approval is requested on the push that changes a version (the merge of the version pull
+  request), not on every push to `main`. When its lookup fails it answers yes and the release script decides.
 
 Neither publish job installs or builds anything: each downloads the packed artifact and publishes those exact
 tarballs, so no package from the lockfile runs where a publish credential exists. No workflow reads the
