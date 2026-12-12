@@ -108,15 +108,15 @@ describe('the skill in the exercise', () => {
       version: string;
     };
     expect(contractVersions(ROOT)).toEqual({
-      '@noblecloak/client': '0.14.1',
-      '@noblecloak/spec': '0.12.3',
+      '@noblecloak/client': '0.18.0',
+      '@noblecloak/spec': '0.15.0',
     });
     expect(sources).toEqual([
       {
         kind: 'registry',
         name: '@noblecloak/client',
-        file: 'noblecloak-client-0.14.1.tgz',
-        version: '0.14.1',
+        file: 'noblecloak-client-0.18.0.tgz',
+        version: '0.18.0',
       },
       {
         kind: 'packed',
@@ -165,9 +165,9 @@ describe('the skill in the exercise', () => {
         file: 'noblecloak-client-0.13.0.tgz',
         version: '0.13.0',
       });
-      manifest({ '@noblecloak/client': '>=0.12.0 <0.15.0' });
+      manifest({ '@noblecloak/client': '>=0.12.0 <0.19.0' });
       expect(() => tarballSources(root, '@noblecloak/a')).toThrow(
-        '@noblecloak/a names @noblecloak/client@>=0.12.0 <0.15.0, but contract.json records 0.13.0 in the range >=0.12.0 <0.14.0'
+        '@noblecloak/a names @noblecloak/client@>=0.12.0 <0.19.0, but contract.json records 0.13.0 in the range >=0.12.0 <0.14.0'
       );
       manifest({ '@noblecloak/other': '1.0.0' });
       expect(() => tarballSources(root, '@noblecloak/a')).toThrow(
