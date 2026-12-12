@@ -27,13 +27,13 @@
         "@langchain/core": "1.3.4",
         "@langchain/langgraph": "1.6.1",
         "@langchain/langgraph-checkpoint-sqlite": "1.1.0",
-        "@noblecloak/client": "0.14.1",
+        "@noblecloak/client": "0.18.0",
         "@noblecloak/langgraph": "workspace:*",
         "langchain": "1.6.1",
         "zod": "4.6.7",
       },
       "devDependencies": {
-        "@noblecloak/spec": "0.12.3",
+        "@noblecloak/spec": "0.15.0",
       },
     },
     "examples/langgraph-approvals": {
@@ -43,9 +43,9 @@
         "@langchain/core": "1.3.4",
         "@langchain/langgraph": "1.6.1",
         "@langchain/langgraph-checkpoint-sqlite": "1.1.0",
-        "@noblecloak/client": "0.14.1",
+        "@noblecloak/client": "0.18.0",
         "@noblecloak/langgraph": "workspace:*",
-        "@noblecloak/spec": "0.12.3",
+        "@noblecloak/spec": "0.15.0",
         "langchain": "1.6.1",
         "zod": "4.6.7",
       },
@@ -54,13 +54,13 @@
       "name": "@noblecloak/langgraph",
       "version": "0.5.2",
       "dependencies": {
-        "@noblecloak/client": ">=0.13.1 <0.15.0",
+        "@noblecloak/client": ">=0.13.1 <0.19.0",
       },
       "devDependencies": {
         "@langchain/core": "1.3.4",
         "@langchain/langgraph": "1.6.1",
         "@langchain/langgraph-checkpoint-sqlite": "1.1.0",
-        "@noblecloak/spec": "0.12.3",
+        "@noblecloak/spec": "0.15.0",
         "langchain": "1.6.1",
         "zod": "4.6.7",
       },
@@ -202,7 +202,7 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@hono/node-server": ["@hono/node-server@2.1.5", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q=="],
+    "@hono/node-server": ["@hono/node-server@2.1.11", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
@@ -246,7 +246,7 @@
 
     "@napi-rs/lzma-linux-x64-gnu": ["@napi-rs/lzma-linux-x64-gnu@1.5.1", "", { "os": "linux", "cpu": "x64" }, "sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ=="],
 
-    "@noblecloak/client": ["@noblecloak/client@0.14.1", "", { "dependencies": { "canonicalize": "5.1.0", "openapi-fetch": "0.17.0" } }, "sha512-UYaZ2TI9QZyp24q1Z1Z4aZo1Car66sTinC5Vwo0CHTgvCrOpiEh9FTxzZJMfs+AdY0xYW91kQuWfP5zmi9GyHg=="],
+    "@noblecloak/client": ["@noblecloak/client@0.18.0", "", { "dependencies": { "canonicalize": "5.1.0", "openapi-fetch": "0.17.0" } }, "sha512-nIdzeLyU1UqrniN/jxRG33zbGBfumyBQUQnIZ6z2fRLl6JuMOT6cOMXZgJmXs27VmNrLnI53rQmjKdhmV5g3kQ=="],
 
     "@noblecloak/example-langgraph-approvals": ["@noblecloak/example-langgraph-approvals@workspace:examples/langgraph-approvals"],
 
@@ -256,7 +256,7 @@
 
     "@noblecloak/repo-scripts": ["@noblecloak/repo-scripts@workspace:scripts"],
 
-    "@noblecloak/spec": ["@noblecloak/spec@0.12.3", "", { "dependencies": { "@hono/node-server": "2.1.5", "@noblecloak/client": "0.14.1", "@rocksolidknowledge/authzen-client": "1.0.0", "ajv": "8.20.0", "ajv-formats": "3.0.1", "hono": "4.13.14", "yaml": "2.9.1" }, "bin": { "nc-mock": "dist/cli/nc-mock.js", "nc-conform": "dist/cli/nc-conform.js" } }, "sha512-5ObO7Acso2e7r3iAgyf5hKDvsScHDP7ewXG2+ZPrSIWCAm9bW7DXBdGrgwxmreFqTXkvYChwxR9UqJFNWW1n5A=="],
+    "@noblecloak/spec": ["@noblecloak/spec@0.15.0", "", { "dependencies": { "@hono/node-server": "2.1.11", "@noblecloak/client": "0.18.0", "@rocksolidknowledge/authzen-client": "1.0.0", "ajv": "8.20.0", "ajv-formats": "3.0.1", "hono": "4.13.23", "yaml": "2.9.1" }, "bin": { "nc-mock": "dist/cli/nc-mock.js", "nc-conform": "dist/cli/nc-conform.js" } }, "sha512-xGnAG+UhcTKsM6hPcqSXo/nEkqztdaD33IUUQZHntEVFPGMQsd8vp4bZwhL20SwJXOfTzBS/lwKhaPhOeC6BnA=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.155.0", "", {}, "sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q=="],
 
@@ -538,7 +538,7 @@
 
     "hashery": ["hashery@1.5.1", "", { "dependencies": { "hookified": "^1.15.0" } }, "sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ=="],
 
-    "hono": ["hono@4.13.14", "", {}, "sha512-yhRLQ21U6qa9Hsu2N7Qcbh8tE+WKEcoErjIo56LeSGiGXGp9sA7UpE86Ui9uexb61KakiGwuHMn2QdV7w6i6kQ=="],
+    "hono": ["hono@4.13.23", "", {}, "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg=="],
 
     "hookified": ["hookified@1.15.1", "", {}, "sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg=="],
 

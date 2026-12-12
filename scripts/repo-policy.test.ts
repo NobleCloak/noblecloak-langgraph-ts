@@ -19,6 +19,7 @@ const readJson = (path: string): Record<string, unknown> =>
   JSON.parse(read(path)) as Record<string, unknown>;
 
 interface Step {
+  id?: string;
   uses?: string;
   run?: string;
   name?: string;
@@ -34,6 +35,7 @@ interface Job {
   environment?: string | { name?: string; url?: string };
   if?: string;
   permissions?: Permissions;
+  outputs?: Record<string, string>;
   uses?: string;
   steps?: Step[];
 }
@@ -907,7 +909,7 @@ describe('workflows', () => {
       expect(job, key).toBeDefined();
       for (const step of job?.steps ?? [])
         expect(step.run ?? '', key).not.toMatch(INSTALL_OR_BUILD);
-      expect(job?.needs, key).toEqual('pack');
+      expect(job?.needs, key).toEqual(key === 'publish' ? ['pack', 'plan'] : 'pack');
       const download = job?.steps?.find((s) => s.uses?.startsWith('actions/download-artifact@'));
       expect(download?.with, key).toEqual({ name: 'npm-packages', path: 'artifacts' });
     }
@@ -1072,12 +1074,33 @@ describe('workflows', () => {
     expect(release[0]?.env).toEqual({ NODE_AUTH_TOKEN: '${{ github.token }}' });
   });
 
+  // The plan decides whether `publish npm` starts, so it must not be able to publish, and no dependency's
+  // code may run in it: it installs nothing and holds contents: read only.
+  it('publish plan installs nothing, cannot publish, and hands publish npm its one output', () => {
+    const plan = publish().jobs.plan;
+    expect(plan?.permissions).toEqual({ contents: 'read' });
+    expect(plan?.environment).toBeUndefined();
+    expect(plan?.needs).toBeUndefined();
+    expect(plan?.if).toBeUndefined();
+    expect(isReleaseJob('plan', plan ?? {})).toBe(false);
+    expect((plan?.steps ?? []).map((s) => s.run).filter((run) => run !== undefined)).toEqual([
+      'bun --no-install scripts/publish-plan.ts',
+    ]);
+    expect(plan?.outputs).toEqual({
+      has_unpublished: '${{ steps.plan.outputs.has_unpublished }}',
+    });
+    expect(plan?.steps?.find((s) => s.run !== undefined)?.id).toBe('plan');
+    // The script starts no process of its own: its one call out is the `npm view` lookup `release.ts` exports.
+    const source = read('scripts/publish-plan.ts');
+    expect(source).not.toMatch(/spawnSync|child_process|runCommand/);
+  });
+
   // A v* tag push runs publish.yml as it exists at the tagged commit, so the workflow file cannot guard
   // itself. npm's trusted publisher is bound to the npm-publish environment.
   it('publish npm runs in the npm-publish environment, behind the public gate, with the plain release script', () => {
     const job = publish().jobs.publish;
     expect(job?.environment).toBe('npm-publish');
-    expect(job?.if).toBe(NPM_GATE);
+    expect(job?.if).toBe(`${NPM_GATE} && needs.plan.outputs.has_unpublished == 'true'`);
     expect(job?.permissions).toEqual({ contents: 'read', 'id-token': 'write' });
     expect((job?.steps ?? []).filter(isReleaseStep).map((s) => s.run)).toEqual(['bun run release']);
   });
