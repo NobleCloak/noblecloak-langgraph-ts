@@ -16,7 +16,12 @@ import {
 const BASE_URL = 'https://govern.example.test';
 
 async function world() {
-  const mock = await createMock({ audience: BASE_URL });
+  // Without the mock's seeded approval over a spending limit, which the approver here would also approve.
+  const mock = await createMock({
+    audience: BASE_URL,
+    spendingLimits: false,
+    builtInTools: false,
+  });
   const tokens = await mock.tokens();
   const decisions = { count: 0 };
   const fetchImpl: typeof globalThis.fetch = (input, init) => {

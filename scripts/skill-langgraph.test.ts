@@ -108,15 +108,15 @@ describe('the skill in the exercise', () => {
       version: string;
     };
     expect(contractVersions(ROOT)).toEqual({
-      '@noblecloak/client': '0.18.0',
-      '@noblecloak/spec': '0.15.0',
+      '@noblecloak/client': '0.20.0',
+      '@noblecloak/spec': '0.17.0',
     });
     expect(sources).toEqual([
       {
         kind: 'registry',
         name: '@noblecloak/client',
-        file: 'noblecloak-client-0.18.0.tgz',
-        version: '0.18.0',
+        file: 'noblecloak-client-0.20.0.tgz',
+        version: '0.20.0',
       },
       {
         kind: 'packed',

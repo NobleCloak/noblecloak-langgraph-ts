@@ -12,7 +12,6 @@
  * arguments that were approved, and only once.
  */
 import { AIMessage, HumanMessage } from '@langchain/core/messages';
-import type { BaseMessage } from '@langchain/core/messages';
 import { tool } from '@langchain/core/tools';
 import { END, MemorySaver, MessagesAnnotation, START, StateGraph } from '@langchain/langgraph';
 import { argDigest } from '@noblecloak/client';
@@ -145,7 +144,7 @@ export function buildGatewayAgent(options: {
   ];
   return new StateGraph(MessagesAnnotation)
     .addNode('agent', (state) => {
-      const turn = state.messages.filter((m: BaseMessage) => AIMessage.isInstance(m)).length;
+      const turn = state.messages.filter((m) => AIMessage.isInstance(m)).length;
       return { messages: [script[turn] ?? new AIMessage('Done.')] };
     })
     .addNode('tools', tools)

@@ -13,7 +13,12 @@ import { env, say } from './log.js';
 const BASE_URL = 'https://govern.example.test';
 
 async function deployment() {
-  const mock = await createMock({ audience: BASE_URL });
+  // Without the mock's seeded approval over a spending limit, which the approver here would also approve.
+  const mock = await createMock({
+    audience: BASE_URL,
+    spendingLimits: false,
+    builtInTools: false,
+  });
   const tokens = await mock.tokens();
   const fetchImpl: typeof globalThis.fetch = (input, init) =>
     Promise.resolve(mock.app.fetch(new Request(input, init)));
