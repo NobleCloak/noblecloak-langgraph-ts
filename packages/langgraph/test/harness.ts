@@ -61,6 +61,9 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
     ...(options.advertise === undefined ? {} : { advertise: options.advertise }),
     breaks: new Set(options.breaks ?? []),
     audience: BASE_URL,
+    // The mock's seeded approval over a spending limit would be counted with the test's own approvals.
+    spendingLimits: false,
+    builtInTools: false,
     ...(options.expireAfterMs === undefined ? {} : { expireAfterMs: options.expireAfterMs }),
   });
   const tokens = await mock.tokens();

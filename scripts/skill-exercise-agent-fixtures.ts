@@ -7,16 +7,16 @@
 
 /** Pinned as `examples/langgraph-approvals/package.json` pins them (a test checks the two agree). */
 export const PINNED_DEPENDENCIES: Readonly<Record<string, string>> = {
-  '@langchain/core': '1.3.4',
-  '@langchain/langgraph': '1.6.1',
-  '@langchain/langgraph-checkpoint-sqlite': '1.1.0',
-  langchain: '1.6.1',
+  '@langchain/core': '1.5.7',
+  '@langchain/langgraph': '1.8.2',
+  '@langchain/langgraph-checkpoint-sqlite': '1.1.1',
+  langchain: '1.6.14',
   zod: '4.6.7',
 };
 
 /** The project's own dev tooling: a TypeScript runner for the entries and the compiler for the type check. */
 export const PINNED_DEV_DEPENDENCIES: Readonly<Record<string, string>> = {
-  '@types/node': '24.19.2',
+  '@types/node': '24.19.5',
   tsx: '4.20.6',
   typescript: '6.0.3',
 };

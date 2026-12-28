@@ -291,6 +291,9 @@ export async function exerciseAgent(
           NC_REFUND_LOG: refundLog,
         });
         const tsx = join(project, 'node_modules/.bin/tsx');
+        const pendingPath = '/v1/approvals?state=pending&approver=me';
+        // The mock seeds a pending approval of its own, so only what appears after this is the agent's.
+        const seeded = new Set((await rows(pendingPath, base.tokens.approver)).map((a) => a.id));
         const agent = start(tsx, ['src/run-agent.ts'], project, env);
         running.push(agent);
         assert((await agent.exited) === 0, `the agent failed:\n${agent.lines.join('\n')}`);
@@ -312,10 +315,12 @@ export async function exerciseAgent(
               ? undefined
               : `the worker exited:\n${worker.lines.join('\n')}`
         );
-        const pending = await rows('/v1/approvals?state=pending&approver=me', base.tokens.approver);
+        const pending = (await rows(pendingPath, base.tokens.approver)).filter(
+          (a) => !seeded.has(a.id)
+        );
         assert(
           pending.length === 1,
-          `expected one pending approval, found ${String(pending.length)}`
+          `expected the agent to open one pending approval, found ${String(pending.length)}`
         );
         const [approval] = pending;
         assert(approval !== undefined, 'no pending approval');

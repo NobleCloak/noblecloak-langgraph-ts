@@ -1,13 +1,13 @@
 {
   "phase": "registry",
-  "contractRevision": "contract-v1-rev21",
+  "contractRevision": "contract-v1-rev23",
   "packages": {
     "@noblecloak/client": {
-      "version": "0.18.0",
-      "range": ">=0.13.1 <0.19.0"
+      "version": "0.20.0",
+      "range": ">=0.13.1 <0.21.0"
     },
     "@noblecloak/spec": {
-      "version": "0.15.0"
+      "version": "0.17.0"
     }
   }
 }

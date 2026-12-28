@@ -4,7 +4,6 @@
  * `governedToolNode`.
  */
 import { AIMessage, HumanMessage } from '@langchain/core/messages';
-import type { BaseMessage } from '@langchain/core/messages';
 import { END, MessagesAnnotation, START, StateGraph } from '@langchain/langgraph';
 import { SqliteSaver } from '@langchain/langgraph-checkpoint-sqlite';
 import { createAgent } from 'langchain';
@@ -68,7 +67,7 @@ export function buildAgent(options: AgentOptions) {
   return new StateGraph(MessagesAnnotation)
     .addNode('agent', (state) => {
       // The model reads the thread, so a re-run or a second process says the same thing.
-      const turn = state.messages.filter((m: BaseMessage) => AIMessage.isInstance(m)).length;
+      const turn = state.messages.filter((m) => AIMessage.isInstance(m)).length;
       return { messages: [SCRIPT[turn] ?? new AIMessage('Done.')] };
     })
     .addNode('tools', tools)

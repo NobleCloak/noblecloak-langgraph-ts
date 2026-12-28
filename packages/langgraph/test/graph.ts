@@ -124,7 +124,7 @@ export function buildGraph(options: {
 }) {
   const graph = new StateGraph(MessagesAnnotation)
     .addNode('agent', (state) => {
-      const turns = state.messages.filter((m: BaseMessage) => AIMessage.isInstance(m)).length;
+      const turns = state.messages.filter((m) => AIMessage.isInstance(m)).length;
       return { messages: [options.script[turns] ?? new AIMessage('done')] };
     })
     .addNode('tools', options.toolNode as ToolNode)
