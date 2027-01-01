@@ -49,7 +49,7 @@
     "@langchain/langgraph": "1.8.2",
     "@langchain/langgraph-checkpoint-sqlite": "1.1.1",
     "@noblecloak/spec": "0.17.0",
-    "langchain": "1.6.14",
+    "langchain": "1.6.16",
     "zod": "4.6.7"
   },
   "peerDependenciesMeta": {
